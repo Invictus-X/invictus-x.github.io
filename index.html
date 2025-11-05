@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Arjun Tiwari — System Portfolio</title>
+  <meta name="description" content="Arjun Tiwari — B.Tech CSE (AI & ML). Portfolio: web, AI, fitness & creative systems." />
+  <meta name="theme-color" content="#0d1328" />
+  <style>
+    :root{
+      --bg-1: #10152b;
+      --bg-2: #161821;
+      --accent-cyan: #53e1fa;
+      --accent-gold: #ffe366;
+      --muted: #bff6ff;
+      --glass: rgba(24,34,59,0.95);
+      --card: rgba(18,26,44,0.96);
+      --max-width: 1100px;
+      --ui-radius: 12px;
+      --shadow: 0 0 22px rgba(83,225,250,0.12);
+      --ui-padding: 1.1rem;
+      --ease: cubic-bezier(.2,.9,.3,1);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Roboto, system-ui, -apple-system;line-height:1.38;color:var(--muted);background:linear-gradient(130deg,var(--bg-1) 75%,var(--bg-2) 100%);}
+    a{color:inherit}
+    button{font:inherit}
+
+    .wrap{max-width:var(--max-width);margin:0 auto;padding:28px 20px 80px;position:relative;z-index:3}
+    header.site-header{background:linear-gradient(90deg,#192239 80%,#343a50 100%);padding:28px;border-radius:14px;border-bottom:2.5px solid #568afc;box-shadow:var(--shadow);text-align:center}
+    header .title{font-weight:800;font-size:2.2rem;margin:0;color:#bff6ff;text-shadow:0 0 8px rgba(83,225,250,0.07)}
+    header .subtitle{margin:6px 0 0;font-weight:500;color:var(--accent-gold);font-size:1rem;text-shadow:0 0 6px rgba(255,227,102,0.12)}
+    header .meta{margin-top:8px;color:#87f7ff;font-size:.94rem}
+
+    nav.site-nav{display:flex;gap:10px;justify-content:center;margin:20px 0;flex-wrap:wrap}
+    .nav-btn{
+      display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.35rem;border-radius:10px;border:0;background:#1b2035;color:#ffe666;cursor:pointer;box-shadow:0 0 16px rgba(0,0,0,0.35) inset;transition:all .18s var(--ease)
+    }
+    .nav-btn:focus{outline:3px solid rgba(83,225,250,0.12)}
+    .nav-btn:hover{transform:translateY(-3px) scale(1.03);background:linear-gradient(90deg,#247bb2,#2ea7de);color:#fff}
+
+    main{display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
+    .panel-stack{display:flex;flex-direction:column;gap:18px}
+    .card{background:var(--card);border-radius:var(--ui-radius);padding:var(--ui-padding);box-shadow:0 6px 18px rgba(0,0,0,0.45);}
+
+    #intro-portal{
+      position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#071123 75%,#1b1b2e 100%);z-index:9999;transition:opacity .72s var(--ease);
+    }
+    .portal-gate{width:360px;max-width:96vw;border-radius:50%;height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#172547 70%, #53e1fa22 100%);box-shadow:0 0 60px 10px rgba(83,225,250,0.06);padding:18px}
+    .portal-label{color:var(--accent-gold);font-weight:800;text-align:center;margin-bottom:20px}
+    .portal-actions{display:flex;gap:14px}
+    .portal-btn{padding:10px 18px;border-radius:12px;border:0;background:linear-gradient(90deg,#141c36 84%,var(--accent-gold) 100%);color:#67faff;font-weight:700;cursor:pointer}
+
+    aside.sidebar{display:flex;flex-direction:column;gap:18px;}
+    .card-title{font-weight:800;color:var(--accent-gold);margin-bottom:8px}
+    .skill-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+    .skill-name{width:100px;color:#fff;opacity:.95;font-weight:700}
+    .skill-bar{flex:1;height:10px;background:#0e1528;border-radius:8px;overflow:hidden;}
+    .skill-fill{height:100%;background:linear-gradient(90deg,var(--accent-gold) 35%,var(--accent-cyan) 100%);width:0;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+    .skill-val{min-width:36px;text-align:right;color:var(--accent-cyan);font-weight:700}
+    .landing-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .quests-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+    .quest-item{display:flex;align-items:center;gap:.6rem;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:10px;border-radius:8px}
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .project-card{background:linear-gradient(120deg,#131e36,#31437b 80%);padding:10px;border-radius:10px;color:#d6ecff;transition:transform .16s,var(--ease);cursor:default}
+    .project-card:hover{transform:translateY(-6px) scale(1.03)}
+    .badges{display:flex;flex-wrap:wrap;gap:10px}
+    .modal{display:none;position:fixed;inset:0;background:rgba(12,18,37,0.96);z-index:1200;align-items:center;justify-content:center;padding:20px}
+    .modal[aria-hidden="false"]{display:flex}
+    .modal-panel{background:var(--glass);max-width:520px;width:100%;border-radius:14px;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,0.5)}
+    .modal-header{display:flex;align-items:center;justify-content:space-between}
+    .close{background:#354a70;border:0;color:var(--accent-gold);padding:.45rem .9rem;border-radius:8px;cursor:pointer}
+    @media (max-width:980px) {
+      main{grid-template-columns:1fr;gap:12px;}
+      aside.sidebar { margin-top: 24px; }
+    }
+    @media (max-width:720px){
+      .landing-grid{grid-template-columns:1fr;gap:13px;}
+      .projects-grid{grid-template-columns:1fr;}
+    }
+    @media (max-width:650px) {
+      nav.site-nav{flex-direction:column;gap:15px;padding-bottom:12px;}
+      .nav-btn{width:100%;justify-content:center; min-height:48px; font-size:1.1em;}
+      .panel-stack{gap:14px;}
+      .card, .modal-panel{max-width:100vw;padding:1em .6em;margin-bottom:13px;}
+      #intro-portal .portal-gate{height:220px;}
+    }
+    @media (max-width:540px){
+      aside.sidebar .card{width:99vw;}
+      .projects-grid{gap:9px;}
+    }
+    @media (max-width:500px){
+      #modal .modal-panel{padding:12px;max-width:96vw;}
+      .portal-gate{width:93vw;height:160px;}
+    }
+  </style>
+</head>
+<body>
+  <audio id="fx-portal" src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9ea1bf.mp3" preload="auto"></audio>
+  <audio id="fx-achieve" src="https://cdn.pixabay.com/audio/2022/10/16/audio_12bfae2567.mp3" preload="auto"></audio>
+  <!-- Portal intro -->
+  <div id="intro-portal">
+    <div class="portal-gate">
+      <div class="portal-label">View information about <strong style="color:var(--accent-cyan)">Hunter Arjun</strong>?</div>
+      <div class="portal-actions">
+        <button class="portal-btn" id="portal-yes">Yes</button>
+        <button class="portal-btn" id="portal-no">No</button>
+      </div>
+      <div class="portal-gate-anim" id="portal-anim"></div>
+    </div>
+  </div>
+  <div class="wrap" id="site" style="display:none;">
+    <header class="site-header">
+      <div class="title">Hunter: Arjun Tiwari</div>
+      <div class="subtitle">Age 21 • Codemancer</div>
+      <div class="meta">3rd Year • B.Tech CSE (AI & ML) • Asansol Engineering College</div>
+    </header>
+    <nav class="site-nav">
+      <button class="nav-btn" data-panel="about">About</button>
+      <button class="nav-btn" data-panel="stats">Stats</button>
+      <button class="nav-btn" data-panel="projects">Projects</button>
+      <button class="nav-btn" data-panel="quests">Quests</button>
+      <button class="nav-btn" data-panel="achievements">Achievements</button>
+    </nav>
+    <main>
+      <section class="panel-stack">
+        <article class="card">
+          <h3 class="card-title">Welcome</h3>
+          <p>Hello I’m <strong>Arjun</strong>, a 3rd-year B.Tech CSE (AI & ML) student. I build web interfaces, experiment with ML, and keep a disciplined fitness routine. This portfolio is a gamified snapshot of my skills and goals.</p>
+        </article>
+        <div class="landing-grid">
+          <div class="card" aria-live="polite">
+            <h4 class="card-title">Today's Quests</h4>
+            <ul id="quest-list" class="quests-list"></ul>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button id="refresh-quests" class="nav-btn" style="padding:.6rem .9rem">🔁 New</button>
+              <button id="open-quests" class="nav-btn" style="padding:.6rem .9rem">See All</button>
+            </div>
+            <div id="quest-success" style="color:#55ff6b;margin-top:8px;font-weight:700;display:none">All quests complete! 🔥</div>
+          </div>
+          <div class="card" aria-live="polite">
+            <h4 class="card-title">Skill Summary</h4>
+            <div id="skill-summary"></div>
+            <div style="margin-top:12px">
+              <button class="nav-btn" id="open-stats" style="padding:.6rem .9rem">Full Stats</button>
+            </div>
+          </div>
+        </div>
+        <article class="card">
+          <h4 class="card-title">Projects</h4>
+          <div class="projects-grid" id="projects-grid">
+            <div class="project-card"><div class="project-title">Animated Portfolio</div><div style="font-size:.94rem">Responsive, game-like UI — HTML/CSS/JS</div></div>
+            <div class="project-card"><div class="project-title">Fitness Tracker App</div><div style="font-size:.94rem">Steps & meal logging — Python</div></div>
+          </div>
+        </article>
+      </section>
+      <aside class="sidebar">
+        <div class="card">
+          <h4 class="card-title">Quick Contact</h4>
+          <p style="margin:0 0 10px 0">📍 Panagarh, West Bengal<br>📧 <a href="mailto:arjun30052004@email.com" style="color:var(--muted)">arjun30052004@gmail.com</a></p>
+          <p style="margin:0"><a href="https://linkedin.com/in/arjun-tiwari" target="_blank" style="color:var(--accent-cyan)">LinkedIn</a> • <a href="#" style="color:var(--accent-cyan)">GitHub</a></p>
+        </div>
+        <div class="card" aria-hidden="false">
+          <h4 class="card-title">Top Skills</h4>
+          <div id="sidebar-skills"></div>
+        </div>
+        <div class="card">
+          <h4 class="card-title">Achievements</h4>
+          <div class="badges">
+            <div style="background:linear-gradient(135deg,#ffe366 71%,#2cfaff 100%);padding:10px;border-radius:10px;font-weight:700;color:#111">Problem Solver<br><small style="font-weight:500">100+ challenges</small></div>
+            <div style="background:linear-gradient(135deg,#b7ffe6 71%,#2cfaff 100%);padding:10px;border-radius:10px;font-weight:700;color:#111">ML Explorer<br><small style="font-weight:500">Projects</small></div>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer><small>Built with ☕ and code • Portfolio system optimized</small></footer>
+  </div>
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel" role="document">
+      <div class="modal-header"><h3 id="modal-title">Modal</h3><button class="close" id="modal-close">Close</button></div>
+      <div id="modal-body" style="margin-top:10px"></div>
+    </div>
+  </div>
+  <div class="particle-bg" id="particle-bg"></div>
+  <script>
+    // Portal
+    const portal = document.getElementById('intro-portal');
+    const site = document.getElementById('site');
+    document.getElementById('portal-yes').addEventListener('click', () => {
+      document.getElementById('portal-anim').innerHTML = `
+        <svg width="360" height="120">
+          <ellipse cx="180" cy="60" rx="158" ry="40" fill="none" stroke="#ffe366" stroke-width="14" opacity="0.95">
+            <animate attributeName="rx" from="10" to="158" dur="0.72s" fill="freeze"/>
+          </ellipse>
+          <ellipse cx="180" cy="60" rx="10" ry="30" fill="none" stroke="#53e1fa" stroke-width="10" opacity="0.8">
+            <animate attributeName="rx" from="10" to="100" dur="0.92s" fill="freeze"/>
+          </ellipse>
+        </svg>`;
+      document.getElementById('fx-portal').play();
+      portal.style.opacity = '0';
+      setTimeout(()=>{
+        portal.remove();
+        site.style.display='block';
+      }, 1100);
+    });
+    document.getElementById('portal-no').addEventListener('click', ()=> {
+      portal.innerHTML = '<div style="color:#ffe366;text-align:center;font-weight:700;font-size:1.5em;padding:80px">Access Denied. Goodbye Hunter!</div>';
+      setTimeout(()=> portal.remove(), 1400);
+    });
+    // Particles
+    (function () {
+      const container = document.getElementById('particle-bg');
+      const w = window.innerWidth, h = window.innerHeight, count = Math.floor((w*h)/4500);
+      for(let i=0;i<count;i++){
+        let p=document.createElement('div');
+        p.className='particle';
+        p.style.width=p.style.height=(Math.random()*3+1)+'px';
+        p.style.left = (Math.random()*100)+'vw';
+        p.style.top = (Math.random()*100)+'vh';
+        p.style.animationDuration=Math.random()*9+10+'s';
+        p.style.opacity=0.11+Math.random()*0.16;
+        container.appendChild(p);
+      }
+    })();
+    // Stats, Quests, etc
+    const STATS = {
+      html: { label: 'HTML/CSS', value: 82 },
+      python: { label: 'Python', value: 71 },
+      js: { label: 'JS', value: 65 },
+      fitness: { label: 'Fitness', value: 90 },
+      creativity: { label: 'Creativity', value: 88 }
+    };
+    const QUESTS = [
+      {task: "Solve 10 problems on HackerRank", stats:['python','js'], gain:2},
+      {task: "Build a mini project", stats:['html','js','creativity'], gain:2},
+      {task: "Learn a new algorithm", stats:['python','js'], gain:1},
+      {task: "Study a CSS trick", stats:['html','creativity'], gain:1},
+      {task: "20 min brisk walk", stats:['fitness'], gain:1},
+      {task: "Read technical article", stats:['creativity','python'], gain:1}
+    ];
+    const $ = sel => document.querySelector(sel);
+    let todayQuests = [], questCompleted = [];
+    function renderSkillSummary(){
+      const container = $('#skill-summary');
+      container.innerHTML = '';
+      Object.entries(STATS).forEach(([k,v])=>{
+        const row = document.createElement('div');
+        row.className = 'skill-row';
+        row.innerHTML = `
+          <div class="skill-name">${v.label}</div>
+          <div class="skill-bar" aria-hidden="true"><div class="skill-fill" data-key="${k}" style="width:0"></div></div>
+          <div class="skill-val">${v.value}</div>
+        `;
+        container.appendChild(row);
+        setTimeout(()=>{ row.querySelector('.skill-fill').style.width = v.value+'%'; }, 80);
+      });
+    }
+    function renderSidebarSkills(){
+      const container = $('#sidebar-skills');
+      container.innerHTML = '';
+      Object.entries(STATS).forEach(([k,v])=>{
+        const el = document.createElement('div');
+        el.style.marginBottom = '.55rem';
+        el.innerHTML = `<div style="display:flex;justify-content:space-between;font-weight:700;color:#fff;margin-bottom:6px">${v.label}<span style="color:#53e1fa">${v.value}</span></div>
+          <div style="background:#071023;border-radius:8px;height:8px;overflow:hidden"><div style="height:100%;width:${v.value}%;background:linear-gradient(90deg,#ffe366 35%,#53e1fa 100%);"></div></div>`;
+        container.appendChild(el);
+      });
+    }
+    function pickQuests(n=3){
+      const shuffled = QUESTS.slice().sort(()=>0.5-Math.random());
+      todayQuests = shuffled.slice(0,n);
+      questCompleted = new Array(todayQuests.length).fill(false);
+      renderQuests();
+    }
+    function renderQuests(){
+      const list = $('#quest-list');
+      list.innerHTML = '';
+      todayQuests.forEach((q, idx)=>{
+        const li = document.createElement('li');
+        li.className = 'quest-item';
+        li.innerHTML = `<input id="q${idx}" type="checkbox"> <label for="q${idx}" style="flex:1;cursor:pointer">${q.task}</label>`;
+        li.querySelector('input').addEventListener('change', () => toggleQuest(idx, li.querySelector('input').checked));
+        list.appendChild(li);
+      });
+      $('#quest-success').style.display = 'none';
+    }
+    function toggleQuest(idx, checked){
+      if(checked && !questCompleted[idx]){
+        todayQuests[idx].stats.forEach(s => STATS[s].value = Math.min(100, STATS[s].value + todayQuests[idx].gain));
+        questCompleted[idx]=true;
+      } else if(!checked && questCompleted[idx]){
+        todayQuests[idx].stats.forEach(s => STATS[s].value = Math.max(0, STATS[s].value - todayQuests[idx].gain));
+        questCompleted[idx]=false;
+      }
+      renderSkillSummary();
+      renderSidebarSkills();
+      if(questCompleted.every(Boolean)){
+        $('#quest-success').style.display = '';
+        document.getElementById('fx-achieve').play();
+      } else {
+        $('#quest-success').style.display = 'none';
+      }
+    }
+    const modal = $('#modal');
+    const modalTitle = $('#modal-title');
+    const modalBody = $('#modal-body');
+    const modalClose = $('#modal-close');
+    function openModal(title, html){
+      modalTitle.textContent = title;
+      modalBody.innerHTML = html;
+      modal.setAttribute('aria-hidden','false');
+      modal.style.display = 'flex';
+      modalClose.focus();
+    }
+    function closeModal(){
+      modal.setAttribute('aria-hidden','true');
+      modal.style.display = 'none';
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if(e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+    Array.from(document.querySelectorAll('.nav-btn')).forEach(btn=>{
+      btn.addEventListener('click', () => {
+        const panel = btn.getAttribute('data-panel');
+        if(panel==='about'){
+          openModal('About', `<p>I’m <strong>Arjun Tiwari</strong>, a 3rd-year B.Tech CSE (AI & ML) student. Passionate about AI, web dev and disciplined growth—both mental and physical.</p>
+          <p>Location: Panagarh, West Bengal<br>Email: <a href="mailto:arjun.tiwari@email.com">arjun.tiwari@email.com</a></p>`);
+        } else if(panel==='stats'){
+          let html = '<ul style="list-style:none;padding:0;">';
+          Object.values(STATS).forEach(s=>html+=`<li style="margin-bottom:10px"><strong>${s.label}</strong>: ${s.value}</li>`);
+          html+='</ul>';
+          openModal('Full Stats', html);
+        } else if(panel==='projects'){
+          openModal('Projects', '<p>Projects coming soon...</p>');
+        } else if(panel==='quests'){
+          let html='<ul style="list-style:none;padding:0;">';
+          todayQuests.forEach((q,idx)=>html+=`<li style="margin-bottom:8px"><input id="mq${idx}" type="checkbox" ${questCompleted[idx]?'checked':''}>${q.task}</li>`);
+          html+='</ul>';
+          openModal('Daily Quests', html);
+        } else if(panel==='achievements'){
+          openModal('Achievements','<p>Problem Solver • ML Explorer • Project Streak</p>');
+        }
+      });
+    });
+    document.getElementById('refresh-quests').addEventListener('click', () => pickQuests(3));
+    document.getElementById('open-quests').addEventListener('click', ()=> { document.querySelector('.nav-btn[data-panel="quests"]').click(); });
+    document.getElementById('open-stats').addEventListener('click', ()=> { document.querySelector('.nav-btn[data-panel="stats"]').click(); });
+    (function init(){
+      renderSkillSummary();
+      renderSidebarSkills();
+      pickQuests(3);
+    })();
+  </script>
+</body>
+</html>
